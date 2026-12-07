@@ -1,477 +1,216 @@
-(function () {
-  const STORAGE_KEY = "sdf_lang";
-  const originalNodes = new WeakMap();
-  const originalPlaceholders = new WeakMap();
-  let isApplying = false;
-  let observerTimer = null;
+const SDF_TRANSLATIONS = {
+  en: {
+    nav_story: "Campaign Story",
+    nav_packages: "2 Campaign Packages",
+    nav_posters: "Campaign Posters",
+    nav_partners: "Partners",
+    nav_checkout: "Checkout",
+    nav_cta: "Book Slot",
+    hero_eyebrow: "SABAH SME DIGITALISATION CAMPAIGN",
+    hero_title: "You Focus on Operations, We Handle Marketing, AI Bookings & Sales Website",
+    hero_sub: "Posting content daily yet orders stay quiet? Sabah Digital Force offers two streamlined campaign packages: the Core Viral Content Pack (RM500) or the Complete Digital Ecosystem Bundle (RM500 + RM270 Sales Website + RM30 AI Booking).",
+    hero_btn_primary: "Compare 2 Packages",
+    hero_btn_secondary: "Direct Checkout",
+    stat_1_val: "Package 1: RM500",
+    stat_1_lbl: "Viral Content Pack (Worth RM5,000)",
+    stat_2_val: "Package 2: RM800",
+    stat_2_lbl: "RM500 + RM270 Web + RM30 AI",
+    stat_3_val: "Billplz Ready",
+    stat_3_lbl: "Direct FPX & Online Banking",
+    card_tag: "LIMITED CAMPAIGN SLOT • 20 ENTREPRENEURS",
+    card_title: "Complete Ecosystem Option (RM800 Total)",
+    card_li_1: "Core Viral Content Pack (RM500): 20 Videos, 20 Posters & 20 Scripts",
+    card_li_2: "Dedicated Sales Website (RM270): Catalog, Cart & Billplz FPX",
+    card_li_3: "AI Booking System (RM30): 30-Day Automated Slot & Follow-Up",
+    card_li_4: "Ready for FB, Threads, WhatsApp, Instagram & TikTok",
+    card_worth: "RM500 + RM270 + RM30 Bundle",
+    card_only: "All-In",
+    card_btn: "Select Full Bundle",
+    story_eyebrow: "WHY BUSINESSES STALL",
+    story_title: "Posting Daily, Yet Orders Are Still Quiet?",
+    story_desc: "Most Sabah entrepreneurs juggle production, shop operations, and customer replies alone—leaving digital marketing inconsistent and leads unclosed.",
+    pain_1_title: "Hours of Live & Videos, Low Views",
+    pain_1_desc: "Without structured hooks and persuasive scripts, content fails to convert viewers into paying customers.",
+    pain_2_title: "Chaotic Booking Schedules",
+    pain_2_desc: "Manual WhatsApp replies cause double bookings, missed slots, and slow customer response times.",
+    pain_3_title: "Missed Customer Follow-Ups",
+    pain_3_desc: "Warm prospects drop off when there is no automated reminder or structured sales funnel.",
+    pain_4_title: "High Marketplace Commission Fees",
+    pain_4_desc: "Owning your dedicated sales website lets you keep margins and collect direct FPX payments.",
+    proof_label: "Field Production Track Record:",
+    proof_text: "Collaborative campaign Perpens Digital Network × Shabandar Kampungstay produced 60 promotional videos, 20 posters, and 20 sales copywriting scripts worth over RM15,000.",
+    pkg_eyebrow: "OFFICIAL SDF CAMPAIGN PACKAGES",
+    pkg_title: "Choose Between 2 Simple Packages",
+    pkg_desc: "Start with the Core Viral Content Package (RM500) or upgrade to the Complete Ecosystem Bundle (RM500 + RM270 + RM30 = RM800) for full automation.",
+    pkg1_badge: "PACKAGE 1 • CORE CONTENT",
+    pkg1_title: "Entrepreneur Viral Content Package",
+    pkg1_worth: "(Worth RM5,000)",
+    pkg1_desc: "Complete done-for-you viral content production across FB, Threads, WhatsApp, Instagram & TikTok.",
+    pkg1_f1: "20 High-Converting Promotional Videos",
+    pkg1_f2: "20 Custom Sales & Campaign Posters",
+    pkg1_f3: "20 Persuasive Copywriting Scripts",
+    pkg1_f4: "Multi-Platform Posting & Funnel Guidance",
+    btn_select_500: "Select Package 1 (RM500)",
+    pkg2_badge: "PACKAGE 2 • COMPLETE ECOSYSTEM (BEST VALUE)",
+    pkg2_title: "Complete Ecosystem: Content + Website + AI Booking",
+    pkg2_worth: "(RM500 + RM270 + RM30)",
+    pkg2_desc: "Full end-to-end digital system combining viral marketing content, your own sales website, and 24/7 AI booking automation.",
+    bd_1: "Entrepreneur Viral Content Package (20 Videos, 20 Posters, 20 Scripts)",
+    bd_2: "Dedicated Sales Website (Catalog, Cart & Billplz FPX Gateway)",
+    bd_3: "AI Booking System (30-Day Automated Slot & Follow-Up @ RM1/day)",
+    btn_select_800: "Select Package 2 (RM800)",
+    poster_eyebrow: "OFFICIAL CAMPAIGN VISUALS",
+    poster_title: "SDF Campaign Posters & Field Proof",
+    poster_desc: "Official campaign materials and field production highlights executed by Sabah Digital Force and strategic partners.",
+    cap_1: "SDF Full Digital Ecosystem Campaign",
+    cap_2: "Core Viral Content Package (RM500)",
+    cap_3: "Solving Quiet Sales for Sabah SMEs",
+    cap_4: "Field Campaign: Shabandar Kampungstay (RM15k+ Value)",
+    fit_eyebrow: "01 • INDUSTRY FIT",
+    fit_title: "Who Can Use This Service?",
+    fit_desc: "Designed for Sabah SMEs, micro-enterprises, service providers, and local brands ready to scale digital sales consistently.",
+    chip_1: "Food & Beverage",
+    chip_2: "Homestay & Tourism",
+    chip_3: "Beauty, Wellness & Spa",
+    chip_4: "Retail & Local Crafts",
+    chip_5: "Clinics & Consultations",
+    chip_6: "Workshops & Home Services",
+    partner_eyebrow: "02 • TEAM & STRATEGIC PARTNERS",
+    partner_title: "Who Delivers This Service?",
+    partner_desc: "Executed by the creative production crew, web/AI system developers, and marketing team of Sabah Digital Force (SDF) alongside strategic partner Mentor Network Ventures Sdn. Bhd. (MNV) and Perpens Digital Network.",
+    p_mnv_role: "Strategic Technology & Entrepreneur Development Partner",
+    p_sdf_role: "Campaign Lead, Creative Production & Web/AI Systems",
+    chk_eyebrow: "INSTANT ORDER & BILLPLZ CHECKOUT",
+    chk_title: "Your Selected Campaign Package",
+    chk_sub: "Switch between Package 1 (RM500) or Package 2 (RM800) above, then complete your details to pay via Billplz FPX / Online Banking.",
+    chk_total_lbl: "Total Payable",
+    form_title: "Entrepreneur & Business Details",
+    lbl_name: "Full Name *",
+    lbl_biz: "Business / Brand Name *",
+    lbl_email: "Email Address *",
+    lbl_phone: "WhatsApp Number *",
+    lbl_notes: "Campaign Notes (Optional)",
+    btn_pay_billplz: "Proceed to Billplz Payment",
+    footer_desc: "Empowering Sabah entrepreneurs with viral content production, AI booking automation, and managed sales websites.",
+    footer_partner: "In Strategic Collaboration with Mentor Network Ventures Sdn. Bhd. (MNV)"
+  },
+  my: {
+    nav_story: "Aliran Kempen",
+    nav_packages: "2 Pakej Kempen",
+    nav_posters: "Poster Kempen",
+    nav_partners: "Rakan Strategik",
+    nav_checkout: "Checkout",
+    nav_cta: "Tempah Slot",
+    hero_eyebrow: "KEMPEN DIGITALISASI USAHAWAN SABAH",
+    hero_title: "Anda Fokus Operasi, Kami Urus Pemasaran, Tempahan AI & Website Jualan",
+    hero_sub: "Post konten hari-hari tapi order masih sunyi? Sabah Digital Force menyediakan dua pakej ringkas: Pakej Konten Viral Teras (RM500) atau Pakej Ekosistem Lengkap (RM500 + RM270 Website Jualan + RM30 Booking AI).",
+    hero_btn_primary: "Bandingkan 2 Pakej",
+    hero_btn_secondary: "Terus ke Checkout",
+    stat_1_val: "Pakej 1: RM500",
+    stat_1_lbl: "Pakej Konten Viral (Nilai RM5,000)",
+    stat_2_val: "Pakej 2: RM800",
+    stat_2_lbl: "RM500 + RM270 Web + RM30 AI",
+    stat_3_val: "Sedia Billplz",
+    stat_3_lbl: "Bayaran FPX & Perbankan Online",
+    card_tag: "SLOT KEMPEN TERHAD • 20 USAHAWAN SAHAJA",
+    card_title: "Pilihan Ekosistem Lengkap (Jumlah RM800)",
+    card_li_1: "Pakej Konten Viral Teras (RM500): 20 Video, 20 Poster & 20 Teks Jualan",
+    card_li_2: "Website Jualan Khas (RM270): Katalog, Troli & Billplz FPX",
+    card_li_3: "Sistem Booking AI (RM30): Tempahan Slot & Follow-Up 30 Hari",
+    card_li_4: "Sedia untuk FB, Threads, WhatsApp, Instagram & TikTok",
+    card_worth: "Pakej Gabungan RM500 + RM270 + RM30",
+    card_only: "Lengkap",
+    card_btn: "Pilih Pakej Lengkap",
+    story_eyebrow: "PUNCA JUALAN PERLAHAN",
+    story_title: "Konten Hari-Hari, Tapi Order Masih Sunyi Bah?",
+    story_desc: "Ramai usahawan di Sabah menguruskan produksi, operasi kedai, dan balasan WhatsApp seorang diri sehingga pemasaran digital tidak konsisten.",
+    pain_1_title: "Berjam Live & Video, Tontonan Rendah",
+    pain_1_desc: "Tanpa skrip dan hook jualan yang tersusun, konten gagal menukar penonton kepada pembeli.",
+    pain_2_title: "Jadual Tempahan Serabut",
+    pain_2_desc: "Balasan manual di WhatsApp berisiko menyebabkan pertindihan slot dan pelanggan menunggu lama.",
+    pain_3_title: "Terlepas Follow-Up Pelanggan",
+    pain_3_desc: "Prospek berminat mudah hilang apabila tiada peringatan automatik atau aliran jualan yang jelas.",
+    pain_4_title: "Caj Komisen Platform Tinggi",
+    pain_4_desc: "Memiliki website jualan sendiri membolehkan anda jaga margin untung dan terima bayaran FPX terus.",
+    proof_label: "Rekod Produksi Lapangan:",
+    proof_text: "Kempen kolaborasi Perpens Digital Network × Shabandar Kampungstay menghasilkan 60 video promosi, 20 poster, dan 20 teks jualan bernilai lebih RM15,000.",
+    pkg_eyebrow: "PAKEJ KEMPEN RASMI SDF",
+    pkg_title: "Pilih Antara 2 Pakej Ringkas",
+    pkg_desc: "Mulakan dengan Pakej Konten Viral Teras (RM500) atau naik taraf terus ke Pakej Ekosistem Lengkap (RM500 + RM270 + RM30 = RM800) untuk automasi penuh.",
+    pkg1_badge: "PAKEJ 1 • KONTEN TERAS",
+    pkg1_title: "Pakej Konten Viral Usahawan",
+    pkg1_worth: "(Nilai RM5,000)",
+    pkg1_desc: "Produksi konten viral lengkap sedia guna merangkumi FB, Threads, WhatsApp, Instagram & TikTok.",
+    pkg1_f1: "20 Video Promosi Berpotensi Viral",
+    pkg1_f2: "20 Poster Jualan & Kempen",
+    pkg1_f3: "20 Teks Jualan (Copywriting) Memukau",
+    pkg1_f4: "Panduan Posting & Aliran Jualan",
+    btn_select_500: "Pilih Pakej 1 (RM500)",
+    pkg2_badge: "PAKEJ 2 • EKOSISTEM LENGKAP (PALING BERBALOI)",
+    pkg2_title: "Ekosistem Lengkap: Konten + Website + Booking AI",
+    pkg2_worth: "(RM500 + RM270 + RM30)",
+    pkg2_desc: "Sistem digital hujung-ke-hujung menggabungkan konten pemasaran viral, website jualan sendiri, dan automasi tempahan AI 24/7.",
+    bd_1: "Pakej Konten Viral Usahawan (20 Video, 20 Poster, 20 Teks Jualan)",
+    bd_2: "Website Jualan Khas (Katalog, Troli & Gerbang Bayaran Billplz FPX)",
+    bd_3: "Sistem Booking AI (Tempahan Slot & Follow-Up 30 Hari @ RM1/sehari)",
+    btn_select_800: "Pilih Pakej 2 (RM800)",
+    poster_eyebrow: "VISUAL KEMPEN RASMI",
+    poster_title: "Poster Kempen SDF & Bukti Lapangan",
+    poster_desc: "Bahan kempen rasmi dan sorotan produksi lapangan oleh Sabah Digital Force bersama rakan strategik.",
+    cap_1: "Kempen Ekosistem Digital Penuh SDF",
+    cap_2: "Pakej Konten Viral Teras (RM500)",
+    cap_3: "Menyelesaikan Masalah Jualan Sunyi PKS Sabah",
+    cap_4: "Kempen Lapangan: Shabandar Kampungstay (Nilai RM15k+)",
+    fit_eyebrow: "01 • KESESUAIAN INDUSTRI",
+    fit_title: "Siapa Sesuai Guna Servis Ini?",
+    fit_desc: "Dirangka khas untuk usahawan PKS, mikro, penyedia servis, dan jenama tempatan di Sabah yang mahu melonjakkan jualan digital.",
+    chip_1: "Makanan & Minuman",
+    chip_2: "Homestay & Pelancongan",
+    chip_3: "Kecantikan, Kesihatan & Spa",
+    chip_4: "Peruncitan & Produk Tempatan",
+    chip_5: "Klinik & Konsultasi",
+    chip_6: "Bengkel & Servis Rumah",
+    partner_eyebrow: "02 • PASUKAN & RAKAN STRATEGIK",
+    partner_title: "Siapa yang Melaksanakan Servis Ini?",
+    partner_desc: "Dilaksanakan oleh kru produksi kreatif, pembangun sistem web/AI, dan pasukan pemasaran Sabah Digital Force (SDF) bersama rakan kerjasama strategik Mentor Network Ventures Sdn. Bhd. (MNV) dan Perpens Digital Network.",
+    p_mnv_role: "Rakan Strategik Teknologi & Pembangunan Usahawan",
+    p_sdf_role: "Peneraju Kempen, Produksi Kreatif & Sistem Web/AI",
+    chk_eyebrow: "TEMPAHAN PANTAS & BAYARAN BILLPLZ",
+    chk_title: "Pakej Kempen Pilihan Anda",
+    chk_sub: "Tukar antara Pakej 1 (RM500) atau Pakej 2 (RM800) di atas, kemudian lengkapkan maklumat untuk bayaran Billplz FPX / Perbankan Online.",
+    chk_total_lbl: "Jumlah Perlu Dibayar",
+    form_title: "Maklumat Usahawan & Perniagaan",
+    lbl_name: "Nama Penuh *",
+    lbl_biz: "Nama Perniagaan / Jenama *",
+    lbl_email: "Alamat E-mel *",
+    lbl_phone: "Nombor WhatsApp *",
+    lbl_notes: "Nota Kempen (Pilihan)",
+    btn_pay_billplz: "Teruskan ke Bayaran Billplz",
+    footer_desc: "Memperkasa usahawan Sabah melalui produksi konten viral, automasi tempahan AI, dan website jualan terurus.",
+    footer_partner: "Dengan Kerjasama Strategik Mentor Network Ventures Sdn. Bhd. (MNV)"
+  }
+};
 
-  const EN_TO_MY = {
-    "Service Store": "Katalog Servis",
-    "SDF Service Packages": "Pakej Servis SDF",
-    "SDF DIGITAL SERVICE STORE": "KATALOG SERVIS DIGITAL SDF",
-    "Official SDF Digital & Content Packages": "Pakej Rasmi Konten & Digital SDF",
-    "Select your core content campaign package first, then unlock optional AI Booking or Sales Website add-ons with instant Billplz checkout.": "Pilih pakej teras konten kempen dahulu, kemudian buka pilihan tambahan Booking AI atau Website Jualan dengan pembayaran terus Billplz.",
-    "Booking Rule: Select the Entrepreneur Viral Content Package (RM500) as your foundation first before adding the AI Booking System (RM1/day) or Sales Website (RM270).": "Syarat Tempahan: Pilih Pakej Konten Viral Usahawan (RM500) sebagai asas dahulu sebelum menambah Add-On Booking AI (RM1/hari) atau Website Jualan (RM270).",
-    "Track Order": "Jejak Tempahan",
-    "Go to Checkout": "Terus ke Pembayaran",
-    "Core Package • Required First": "Teras Utama • Wajib Dahulu",
-    "System Add-On (RM1 / Day)": "Add-On Sistem (RM1 / Sehari)",
-    "Website & Domain Add-On": "Add-On Website & Domain",
-    "System & Website Add-Ons": "Add-On Sistem & Website",
-    "Entrepreneur Viral Content Package (Core)": "Pakej Konten Viral Usahawan (Teras Utama)",
-    "20 promotional videos, 20 sales posters & 20 persuasive copywriting scripts for FB, Threads, WhatsApp, IG & TikTok (Worth RM5,000).": "20 Video promosi, 20 Poster jualan & 20 Copywriting untuk FB, Threads, WhatsApp, IG & TikTok (Nilai RM5,000).",
-    "Add-On: AI Booking System (30 Days)": "Add-On: Sistem Booking AI (30 Hari)",
-    "Automated booking slots, calendar management, schedule reminders & customer follow-ups. Requires Core Content Package first.": "Pengurusan slot tempahan, kalendar, reminder & follow-up automatik (RM1/sehari). Wajib ambil Pakej Konten dahulu.",
-    "Add-On: Dedicated Sales Website": "Add-On: Website Jualan Sendiri",
-    "Official business domain, service/product catalog, shopping cart checkout & Billplz online payment. Requires Core Content Package first.": "Domain rasmi, katalog servis/produk, troli checkout & bayaran Billplz. Wajib ambil Pakej Konten dahulu.",
-    "Service Store": "Katalog Servis",
-    "SDF DIGITAL SERVICE STORE": "KATALOG SERVIS DIGITAL SDF",
-    "Official SDF Digital & Content Packages": "Pakej Rasmi Konten & Digital SDF",
-    "Select your core content campaign package first, then unlock optional AI Booking or Sales Website add-ons with instant Billplz checkout.": "Pilih pakej teras konten kempen dahulu, kemudian buka pilihan tambahan Booking AI atau Website Jualan dengan pembayaran terus Billplz.",
-    "Complete Your SDF Service Booking": "Lengkapkan Tempahan Servis SDF Anda",
-    "Business & Client Details": "Butiran Perniagaan & Klien",
-    "Business Name & Social Media Link (TikTok / FB / IG)": "Nama Perniagaan & Pautan Media Sosial (TikTok / FB / IG)",
-    "Visit the Service Store to select your SDF campaign package.": "Lawati Katalog Servis untuk memilih pakej kempen SDF anda.",
-    "Booking Rule: Select the Entrepreneur Viral Content Package (RM500) as your foundation first before adding the AI Booking System (RM1/day) or Sales Website (RM270).": "Syarat Tempahan: Pilih Pakej Konten Viral Usahawan (RM500) sebagai asas dahulu sebelum menambah Add-On Booking AI (RM1/hari) atau Website Jualan (RM270).",
-    "Home": "Utama",
-    "About": "Tentang",
-    "Services": "Servis",
-    "Packages": "Pakej",
-    "Templates": "Templat",
-    "Contact": "Hubungi",
-    "Dashboard": "Dashboard",
-    "Logout": "Keluar",
-    "Log In": "Log Masuk",
-    "Register": "Daftar",
+window.currentLang = localStorage.getItem("sdf_lang") || "en";
 
-    "Digital Marketing, Manageable Websites & Local Product Marketplace": "Pemasaran Digital, Laman Web Terurus & Pasaran Produk Tempatan",
-    "Sabah Digital Force (SDF) helps Sabah entrepreneurs, local producers, and SMEs establish credible websites, run targeted TikTok and social media promotions, and sell across Malaysia.": "Sabah Digital Force (SDF) membantu usahawan Sabah, pengeluar tempatan, dan PKS membina laman web yang diyakini, menjalankan promosi TikTok serta media sosial bersasar, dan menjual ke seluruh Malaysia.",
-    "Explore Packages": "Lihat Pakej",
-    "Browse Sabah Marketplace": "Terokai Pasaran Sabah",
-    "Start Your Business Digitalization": "Mulakan Pendigitalan Perniagaan Anda",
-    "Launch a manageable business website or list your Sabah products on our verified marketplace.": "Lancarkan laman web perniagaan yang mudah diurus atau senaraikan produk Sabah anda di pasaran rasmi kami.",
-    "Request Free Consultation": "Mohon Konsultasi Percuma",
-    "4 Pillars": "4 Teras Utama",
-    "Marketing, Web, Coaching, Market": "Pemasaran, Web, Bimbingan, Pasaran",
-    "100% Managed": "100% Terurus",
-    "Client Website CMS & Hosting": "CMS Laman Web Klien & Hosting",
-    "Billplz Ready": "Sedia Billplz",
-    "FPX Online Banking Checkout": "Pembayaran Perbankan Dalam Talian FPX",
-    "STRATEGIC & ECOSYSTEM PARTNERS": "RAKAN STRATEGIK & EKOSISTEM",
-    "CORE CAPABILITIES": "KEUPAYAAN TERAS",
-    "Integrated Solutions Built for Sabah Businesses": "Penyelesaian Bersepadu Dibina untuk Perniagaan Sabah",
-    "Everything required to build brand visibility, launch an online presence, and fulfill customer orders.": "Semua keperluan untuk membina keterlihatan jenama, melancarkan kehadiran dalam talian, dan mengurus pesanan pelanggan.",
-    "Digital Marketing": "Pemasaran Digital",
-    "Website Engine": "Enjin Laman Web",
-    "Learning & Advisory": "Pembelajaran & Khidmat Nasihat",
-    "Local Marketplace": "Pasaran Tempatan",
+window.applyLanguage = function (lang) {
+  window.currentLang = SDF_TRANSLATIONS[lang] ? lang : "en";
+  localStorage.setItem("sdf_lang", window.currentLang);
+  document.documentElement.lang = window.currentLang;
 
-    "ABOUT SDF": "TENTANG SDF",
-    "ABOUT SABAH DIGITAL FORCE": "TENTANG SABAH DIGITAL FORCE",
-    "Bridging Sabah Entrepreneurs to the Digital Economy": "Menghubungkan Usahawan Sabah ke Ekonomi Digital",
-    "Sabah Digital Force (SDF) operates as an integrated digital agency, website management platform, and local product marketplace dedicated to Sabah UMKM, local manufacturers, and growing SMEs.": "Sabah Digital Force (SDF) beroperasi sebagai agensi digital bersepadu, platform pengurusan laman web, dan pasaran produk tempatan khusus untuk UMKM Sabah, pengeluar tempatan, dan PKS yang sedang berkembang.",
-    "Practical Execution": "Pelaksanaan Praktikal",
-    "We pair hands-on digital marketing with real technical infrastructure so business owners can focus on production and sales.": "Kami menggabungkan pemasaran digital praktikal dengan infrastruktur teknikal sebenar supaya pemilik perniagaan dapat menumpukan perhatian pada pengeluaran dan jualan.",
-    "Client Ownership": "Pemilikan Klien",
-    "Every website client receives secure dashboard access to update their branding, text, and product catalog anytime.": "Setiap klien laman web menerima akses papan pemuka yang selamat untuk mengemas kini penjenamaan, teks, dan katalog produk pada bila-bila masa.",
-    "Transparent Governance": "Tadbir Urus Telus",
-    "Official package pricing, product approvals, and payment reconciliations are managed cleanly through role-based governance.": "Harga pakej rasmi, kelulusan produk, dan penyelarasan pembayaran diuruskan secara teratur melalui tadbir urus berasaskan peranan.",
-
-    "SERVICES DIRECTORY": "DIREKTORI PERKHIDMATAN",
-    "Digital Marketing, Website Engineering & Consultation": "Pemasaran Digital, Kejuruteraan Laman Web & Konsultasi",
-    "Product Promotion & TikTok Growth": "Promosi Produk & Pertumbuhan TikTok",
-    "Targeted social media campaigns, short-form TikTok video production, and brand positioning for local products.": "Kempen media sosial bersasar, produksi video pendek TikTok, dan penjenamaan untuk produk tempatan.",
-    "Inquire Now": "Tanya Sekarang",
-    "Website Services": "Perkhidmatan Laman Web",
-    "Business & E-Commerce Websites": "Laman Web Perniagaan & E-Dagang",
-    "Responsive company profiles, conversion landing pages, e-commerce catalogs, domain registration, and annual hosting.": "Profil syarikat responsif, halaman pendaratan berkonversi tinggi, katalog e-dagang, pendaftaran domain, dan hosting tahunan.",
-    "View Website Packages": "Lihat Pakej Laman Web",
-    "Learning & Consultation": "Pembelajaran & Konsultasi",
-    "Configurable Digital Coaching": "Bimbingan Digital Boleh Laras",
-    "Tailored advisory and practical digital training sessions structured around your team's schedule and goals.": "Khidmat nasihat khusus dan sesi latihan digital praktikal yang disusun mengikut jadual serta matlamat pasukan anda.",
-    "Request Custom Session": "Mohon Sesi Khas",
-
-    "PACKAGES & HOSTING": "PAKEJ & HOSTING",
-    "Website Packages, Domains & Managed Hosting": "Pakej Laman Web, Domain & Hosting Terurus",
-    "Official package rates are configurable by SDF Admin based on project scope, or request an official quote directly.": "Kadar rasmi pakej boleh ditetapkan oleh Admin SDF mengikut skop projek, atau mohon sebut harga rasmi secara terus.",
-    "Website Package": "Pakej Laman Web",
-    "UMKM Starter Website": "Laman Web Permulaan UMKM",
-    "Configurable Rate — Request Quote": "Kadar Boleh Laras — Mohon Sebut Harga",
-    "Configurable Rate - Request Quote": "Kadar Boleh Laras — Mohon Sebut Harga",
-    "Responsive Company Profile or Landing Page": "Profil Syarikat Responsif atau Halaman Pendaratan",
-    "Template Selection from SDF Gallery": "Pilihan Templat daripada Galeri SDF",
-    "Client Dashboard Content Editor": "Editor Kandungan Papan Pemuka Klien",
-    "WhatsApp Direct Inquiry Button": "Butang Pertanyaan Terus WhatsApp",
-    "Request Quote": "Mohon Sebut Harga",
-    "Most Selected": "Paling Dipilih",
-    "SME Growth Website": "Laman Web Pertumbuhan PKS",
-    "Multi-Page Corporate Website": "Laman Web Korporat Pelbagai Halaman",
-    "Integrated Product Showcase Catalog": "Katalog Pameran Produk Bersepadu",
-    "Full Client Website Management Engine": "Enjin Pengurusan Laman Web Klien Penuh",
-    "Domain & Hosting Setup Assistance": "Bantuan Penyediaan Domain & Hosting",
-    "Domain & Hosting": "Domain & Hosting",
-    "Managed Annual Hosting & Domain": "Hosting Tahunan Terurus & Domain",
-    ".com / .my / .com.my Registration": "Pendaftaran .com / .my / .com.my",
-    "SSL / HTTPS Security Provisioning": "Penyediaan Keselamatan SSL / HTTPS",
-    "Automated Backups & Maintenance": "Sandaran & Penyelenggaraan Automatik",
-    "Inquire Hosting": "Tanya Pakej Hosting",
-
-    "SDF WEBSITE ENGINE": "ENJIN LAMAN WEB SDF",
-    "Responsive Website Templates": "Templat Laman Web Responsif",
-    "Choose a starting layout for your business website. Colors, logos, pages, and products remain fully editable in your Client Dashboard.": "Pilih susun atur permulaan untuk laman web perniagaan anda. Warna, logo, halaman, dan produk boleh diubah suai sepenuhnya dalam Papan Pemuka Klien.",
-    "Clean executive layout for Sabah SMEs, consultancies, and service companies.": "Susun atur eksekutif kemas untuk PKS Sabah, firma perunding, dan syarikat perkhidmatan.",
-    "Product-forward storefront designed for local food producers and Sabah entrepreneurs.": "Paparan kedai berfokuskan produk untuk pengeluar makanan tempatan dan usahawan Sabah.",
-    "Modern retail catalog layout built for direct online orders and mobile shoppers.": "Susun atur katalog runcit moden untuk tempahan terus dalam talian dan pembeli mudah alih.",
-    "Focused single-page promotional template for product launches and TikTok campaigns.": "Templat promosi satu halaman berfokus untuk pelancaran produk dan kempen TikTok.",
-    "Live Preview": "Pratonton Langsung",
-    "Preview Template": "Pratonton Templat",
-    "Use Template": "Guna Templat",
-
-    "SDF Digital Service Store": "PASARAN UMKM SABAH",
-    "Verified SDF Service Packages": "Produk Tempatan Sabah Disahkan",
-    "Support authentic Sabah producers. Add items to your cart and proceed to Billplz checkout.": "Sokong pengeluar asli Sabah. Masukkan produk ke dalam troli anda dan teruskan ke pembayaran Billplz.",
-    "Go to Checkout": "Terus ke Pembayaran",
-    "Add to Cart": "Tambah ke Troli",
-    "Out of Stock": "Stok Habis",
-            "20 Video promosi tarik pelanggan, 20 Poster jualan pantas & 20 Ayat jualan untuk FB, Threads, WhatsApp, IG & TikTok.": "Beg tote tenunan buatan tangan dengan motif geometri asli Sabah.",
-            "Pengurusan slot tempahan, kalendar automatik, reminder jadual & follow-up pelanggan (RM1/sehari).": "100% halia tanah tinggi Sabah tulen yang dikeringkan.",
-        "Domain rasmi perniagaan, katalog servis/produk, troli checkout & bayaran online Billplz.": "Biji kopi Robusta panggang sederhana gelap dari Tenom, Sabah.",
-
-    "SECURE CHECKOUT": "PEMBAYARAN SELAMAT",
-    "Complete Your Marketplace Order": "Lengkapkan Pesanan Pasaran Anda",
-    "Delivery & Buyer Details": "Butiran Penghantaran & Pembeli",
-    "Order Summary": "Ringkasan Pesanan",
-    "Your cart is currently empty. Visit the Marketplace to add Sabah products.": "Troli anda masih kosong. Lawati Pasaran untuk menambah produk Sabah.",
-    "Full Name": "Nama Penuh",
-    "Email Address": "Alamat E-mel",
-    "Phone / WhatsApp": "Telefon / WhatsApp",
-    "Shipping Address": "Alamat Penghantaran",
-    "Place Order & Initiate Billplz": "Buat Pesanan & Mulakan Billplz",
-    "Proceed to Billplz Payment": "Teruskan ke Pembayaran Billplz",
-
-    "GET IN TOUCH": "HUBUNGI KAMI",
-    "Request a Quote or Book a Consultation": "Mohon Sebut Harga atau Tempah Konsultasi",
-    "Business / Enterprise Name": "Nama Perniagaan / Perusahaan",
-    "Email": "E-mel",
-    "WhatsApp / Phone": "WhatsApp / Telefon",
-    "Service Interest": "Servis Diminati",
-    "Website Development Package": "Pakej Pembangunan Laman Web",
-    "Digital Marketing Package": "Pakej Pemasaran Digital",
-    "E-Commerce & Marketplace Package": "Pakej E-Dagang & Pasaran",
-    "Learning & Business Consultation": "Pembelajaran & Konsultasi Perniagaan",
-    "Project Details / Goals": "Butiran Projek / Matlamat",
-    "Submit Inquiry": "Hantar Pertanyaan",
-
-    "Portals": "Portal",
-    "SDF Service Packages": "Produk Tempatan Sabah",
-    "Cart & Checkout": "Troli & Pembayaran",
-    "Track Order": "Jejak Pesanan",
-    "Case Concepts": "Konsep Kajian Kes",
-    "Website Development": "Pembangunan Laman Web",
-    "Packages & Pricing": "Pakej & Harga",
-    "Website Templates": "Templat Laman Web",
-    "Client Dashboard": "Papan Pemuka Klien",
-    "Admin Governance": "Tadbir Urus Admin",
-    "Book Consultation": "Tempah Konsultasi",
-    "Empowering Sabah UMKM, entrepreneurs, and local manufacturers with digital marketing, manageable websites, consultation, and an integrated product marketplace.": "Memperkasa UMKM Sabah, usahawan, dan pengeluar tempatan dengan pemasaran digital, laman web terurus, konsultasi, dan pasaran produk bersepadu."
-  };
-
-  const EXTRA_MY_TO_EN = {
-    "Pakej Konten Viral Usahawan": "Entrepreneur Viral Content Package",
-    "Cerita Usahawan Sabah • Promosi Tamat 31 Disember 2026": "Sabah Entrepreneur Story • Promotion Ends 31 December 2026",
-    "Konten Hari-Hari, Tapi Order Masih Sunyi Bah?": "Posting Content Daily, Yet Orders Are Still Quiet?",
-    "Ramai usahawan tempatan bertungkus-lumus menguruskan kedai, produk, dan pelanggan setiap hari sehingga pemasaran digital dan susulan tempahan terlepas pandang.": "Many local entrepreneurs work tirelessly managing their shops, products, and daily operations, leaving digital marketing and customer follow-ups overlooked.",
-    "01 • Realiti Cabaran Perniagaan": "01 • Real Business Challenges",
-    "Live Berjam, Tontonan Rendah": "Hours of Live Streams, Low Views",
-    "Sudah cuba buat konten dan siaran langsung setiap hari, namun capaian masih perlahan dan belum menukar penonton menjadi pembeli.": "Creating content and going live every day, yet reach remains slow and fails to convert viewers into paying buyers.",
-    "Jadual Booking Kelam-Kabut": "Chaotic Booking Schedules",
-    "Tempahan masuk melalui mesej bertindih tanpa sistem slot tersusun, menyukarkan pengurusan jadual harian operasi.": "Bookings arrive through overlapping messages without an organized slot system, complicating daily operational scheduling.",
-    "Pelanggan Terlepas Follow-Up": "Missed Customer Follow-Ups",
-    "Prospek yang sudah bertanya harga tidak sempat dihubungi semula kerana pemilik bisnes sibuk menguruskan operasi kedai.": "Prospects who inquired about prices are not followed up in time because owners are busy running daily store operations.",
-    "Caj Platform Makin Tinggi": "Rising Platform Commission Fees",
-    "Margin keuntungan semakin nipis apabila jualan RM1,000 ditolak caj platform RM150 dan kos operasi RM520, meninggalkan untung bersih RM330 sahaja.": "Profit margins shrink when RM1,000 in sales loses RM150 in platform fees and RM520 in operating costs, leaving only RM330 net profit.",
-    "02 • Penyelesaian Ekosistem Sabah Digital Force": "02 • Sabah Digital Force Ecosystem Solution",
-    "Anda Fokus Operasi, Kami Urus Pemasaran & Tempahan": "You Focus on Operations, We Handle Marketing & Bookings",
-    "Mulakan dengan pakej konten berpotensi viral sebagai asas pemasaran, dan tambah sistem tempahan AI atau laman web jualan sendiri apabila perniagaan anda bersedia berkembang.": "Start with our viral-potential content package as your marketing foundation, and add an AI booking system or your own e-commerce website when ready to scale.",
-    "TERHAD 20 SLOT SAHAJA": "LIMITED TO 20 SLOTS ONLY",
-    "Sah Sehingga 31 Disember 2026": "Valid Until 31 December 2026",
-    "Langkah Wajib • Teras Utama": "Required Step • Core Foundation",
-        "RM500 Sahaja": "RM500 Only",
-    "20 Video promosi tarik pelanggan": "20 Customer-attracting promotional videos",
-    "20 Poster jualan pantas": "20 Fast-converting sales posters",
-    "20 Ayat jualan menggoda (Copywriting)": "20 High-converting sales copywriting scripts",
-    "Optimasi Facebook, Threads, WhatsApp, Instagram & TikTok": "Optimized for Facebook, Threads, WhatsApp, Instagram & TikTok",
-    "Pilihan Tambahan 01": "Optional Add-On 01",
-    "Sistem Booking AI": "AI Booking System",
-    "RM1 Sehari": "RM1 Per Day",
-    "Pengurusan tempahan & kalendar slot automatik": "Automated booking & slot calendar management",
-    "Peringatan (Reminder) jadual kepada pelanggan": "Automated schedule reminders to customers",
-    "Susulan (Follow-up) prospek secara tersusun": "Structured automated prospect follow-ups",
-    "Syarat: Ambil servis konten SDF dahulu": "Requirement: Subscribe to SDF content service first",
-    "Pilihan Tambahan 02": "Optional Add-On 02",
-    "Website Jualan Sendiri": "Dedicated Sales Website",
-    "Tambahan RM270": "Add-On RM270",
-    "Nama domain rasmi perniagaan anda": "Official custom domain name for your business",
-    "Sistem troli & checkout mudah alih": "Mobile-friendly shopping cart & checkout system",
-    "Integrasi bayaran dalam talian terus ke akaun": "Direct online payment gateway integration",
-    "03 • Kesesuaian Industri": "03 • Industry Fit",
-    "Siapa Yang Boleh Pakai Servis Ini?": "Who Can Use This Service?",
-    "Direka khusus untuk usahawan mikro, kecil dan sederhana (UMKM) serta penyedia perkhidmatan di Sabah yang mahu meningkatkan jualan secara konsisten:": "Specially built for Sabah micro, small, and medium enterprises (MSMEs) and service providers aiming to grow sales consistently:",
-    "Spa & Kecantikan": "Spa & Beauty",
-    "Automotif & Bengkel": "Automotive & Workshop",
-    "Katering & Kafe": "Catering & Cafe",
-    "Salun Rambut": "Hair Salon",
-    "Butik & Fesyen": "Boutique & Fashion",
-    "Hotel & Resort": "Hotel & Resort",
-    "Homestay & Kampungstay": "Homestay & Kampungstay",
-    "Produk Makanan": "Food Products",
-    "Kosmetik & Penjagaan Diri": "Cosmetics & Personal Care",
-    "Minuman Tempatan": "Local Beverages",
-    "Kraf Tangan Sabah": "Sabah Handicrafts",
-    "04 • Pasukan & Rakan Strategik": "04 • Team & Strategic Partners",
-    "Siapa Yang Menjalankan Servis Ini?": "Who Delivers This Service?",
-    "Perunding & Strategi Kempen": "Campaign Consultant & Strategist",
-    "Koordinator Produksi & Konten": "Production & Content Coordinator",
-    "Sistem Web, Booking AI & Digital": "Web Systems, Booking AI & Digital",
-    "Khidmat Pelanggan & Tempahan Slot": "Customer Support & Slot Booking"
-  };
-
-  const MY_TO_EN = Object.assign({}, EXTRA_MY_TO_EN);
-  Object.keys(EN_TO_MY).forEach((en) => {
-    const my = EN_TO_MY[en];
-    if (!MY_TO_EN[my]) MY_TO_EN[my] = en;
+  const dict = SDF_TRANSLATIONS[window.currentLang];
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) {
+      el.textContent = dict[key];
+    }
   });
 
-  const LOWER_EN_TO_MY = {};
-  Object.keys(EN_TO_MY).forEach((k) => {
-    LOWER_EN_TO_MY[k.toLowerCase()] = EN_TO_MY[k];
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-lang") === window.currentLang);
   });
 
-  const LOWER_MY_TO_EN = {};
-  Object.keys(MY_TO_EN).forEach((k) => {
-    LOWER_MY_TO_EN[k.toLowerCase()] = MY_TO_EN[k];
-  });
-
-  function injectStyles() {
-    if (document.getElementById("sdf-i18n-style")) return;
-    const style = document.createElement("style");
-    style.id = "sdf-i18n-style";
-    style.textContent = `
-      header a,
-      header button,
-      nav a,
-      nav button {
-        white-space: nowrap !important;
-      }
-      html[lang="ms"] header nav {
-        gap: 0.9rem !important;
-      }
-      html[lang="ms"] header nav a {
-        font-size: 0.9rem !important;
-      }
-      html[lang="ms"] header a.btn,
-      html[lang="ms"] header button.btn {
-        padding-left: 0.85rem !important;
-        padding-right: 0.85rem !important;
-        font-size: 0.86rem !important;
-      }
-      .sdf-lang-toggle {
-        display: inline-flex;
-        align-items: center;
-        background: #F1F5F9;
-        border: 1.5px solid #CBD5E1;
-        border-radius: 999px;
-        padding: 2px;
-        gap: 2px;
-        margin-right: 0.45rem;
-        vertical-align: middle;
-        flex-shrink: 0;
-      }
-      .sdf-lang-toggle button {
-        border: none;
-        background: transparent;
-        color: #475569;
-        font-size: 0.74rem;
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        padding: 0.3rem 0.58rem;
-        border-radius: 999px;
-        cursor: pointer;
-        line-height: 1;
-        transition: all 0.18s ease;
-      }
-      .sdf-lang-toggle button:hover {
-        color: #051329;
-      }
-      .sdf-lang-toggle button.active {
-        background: #051329;
-        color: #FFA700;
-        box-shadow: 0 1px 4px rgba(5, 19, 41, 0.25);
-      }
-    `;
-    document.head.appendChild(style);
+  if (typeof window.renderSelectedPackage === "function") {
+    window.renderSelectedPackage();
   }
-
-  function translateString(raw, lang) {
-    const leading = raw.match(/^\s*/)[0];
-    const trailing = raw.match(/\s*$/)[0];
-    const normalized = raw.replace(/\s+/g, " ").trim();
-    if (!normalized) return raw;
-
-    const marketMatch = normalized.match(/^(Service Store|Marketplace|Katalog Servis|Pasaran)\s*\((\d+)\)$/i);
-    if (marketMatch) {
-      const label = lang === "my" ? "Katalog Servis" : "Service Store";
-      return `${leading}${label} (${marketMatch[2]})${trailing}`;
-    }
-
-    const producerMatch = normalized.match(/^(Producer|Pengeluar):\s*(.+)$/i);
-    if (producerMatch) {
-      const prefix = lang === "my" ? "Pelaksana" : "Producer";
-      return `${leading}${prefix}: ${producerMatch[2]}${trailing}`;
-    }
-
-    const lower = normalized.toLowerCase();
-    if (lang === "my") {
-      const hit = EN_TO_MY[normalized] || LOWER_EN_TO_MY[lower];
-      if (hit) return `${leading}${hit}${trailing}`;
-    } else {
-      const hit = MY_TO_EN[normalized] || LOWER_MY_TO_EN[lower];
-      if (hit) return `${leading}${hit}${trailing}`;
-    }
-    return raw;
-  }
-
-  function applyLanguage(lang) {
-    if (isApplying || !document.body) return;
-    isApplying = true;
-    try {
-      document.documentElement.lang = lang === "my" ? "ms" : "en";
-
-      document.querySelectorAll("[data-en][data-my]").forEach((el) => {
-        const targetHtml = lang === "my" ? el.getAttribute("data-my") : el.getAttribute("data-en");
-        if (targetHtml && el.innerHTML !== targetHtml) {
-          el.innerHTML = targetHtml;
-        }
-      });
-
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-        acceptNode(node) {
-          const parent = node.parentElement;
-          if (!parent) return NodeFilter.FILTER_REJECT;
-          const tag = parent.tagName;
-          if (tag === "SCRIPT" || tag === "STYLE" || tag === "CODE" || tag === "PRE" || parent.closest(".sdf-lang-toggle")) {
-            return NodeFilter.FILTER_REJECT;
-          }
-          return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-        }
-      });
-
-      const nodes = [];
-      let current;
-      while ((current = walker.nextNode())) {
-        nodes.push(current);
-      }
-
-      for (const node of nodes) {
-        if (!originalNodes.has(node)) {
-          originalNodes.set(node, node.nodeValue);
-        }
-        const baseText = originalNodes.get(node);
-        const updated = translateString(baseText, lang);
-        if (node.nodeValue !== updated) {
-          node.nodeValue = updated;
-        }
-      }
-
-      document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
-        if (!originalPlaceholders.has(el)) {
-          originalPlaceholders.set(el, el.getAttribute("placeholder"));
-        }
-        const basePh = originalPlaceholders.get(el);
-        const updatedPh = translateString(basePh, lang);
-        if (el.getAttribute("placeholder") !== updatedPh) {
-          el.setAttribute("placeholder", updatedPh);
-        }
-      });
-
-      document.querySelectorAll(".sdf-lang-toggle button").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
-    } finally {
-      isApplying = false;
-    }
-  }
-
-  function setLanguage(lang) {
-    localStorage.setItem(STORAGE_KEY, lang);
-    applyLanguage(lang);
-  }
-
-  function createToggleElement() {
-    const wrap = document.createElement("div");
-    wrap.className = "sdf-lang-toggle";
-    wrap.setAttribute("role", "group");
-    wrap.setAttribute("aria-label", "Language Switcher");
-
-    const btnEn = document.createElement("button");
-    btnEn.type = "button";
-    btnEn.dataset.lang = "en";
-    btnEn.textContent = "EN";
-    btnEn.addEventListener("click", () => setLanguage("en"));
-
-    const btnMy = document.createElement("button");
-    btnMy.type = "button";
-    btnMy.dataset.lang = "my";
-    btnMy.textContent = "MY";
-    btnMy.addEventListener("click", () => setLanguage("my"));
-
-    wrap.appendChild(btnEn);
-    wrap.appendChild(btnMy);
-    return wrap;
-  }
-
-  function mountToggle() {
-    const bar = document.querySelector("header, nav, .navbar, .site-header");
-    if (!bar || bar.querySelector(".sdf-lang-toggle")) return;
-
-    const candidates = Array.from(bar.querySelectorAll("a, button"));
-    const anchorBtn = candidates.find((el) =>
-      /^(Dashboard|Log In|Log Masuk|Logout|Keluar|Log Keluar|Register|Daftar)$/i.test(el.textContent.trim())
-    );
-
-    const toggle = createToggleElement();
-    if (anchorBtn && anchorBtn.parentElement) {
-      anchorBtn.parentElement.insertBefore(toggle, anchorBtn);
-    } else {
-      bar.appendChild(toggle);
-    }
-  }
-
-  function boot() {
-    injectStyles();
-    mountToggle();
-    const saved = localStorage.getItem(STORAGE_KEY) || "en";
-    applyLanguage(saved);
-
-    if (document.body && !document.body.dataset.sdfI18nObserved) {
-      document.body.dataset.sdfI18nObserved = "1";
-      const observer = new MutationObserver(() => {
-        if (isApplying) return;
-        clearTimeout(observerTimer);
-        observerTimer = setTimeout(() => {
-          mountToggle();
-          const currentLang = localStorage.getItem(STORAGE_KEY) || "en";
-          applyLanguage(currentLang);
-        }, 60);
-      });
-      observer.observe(document.body, { childList: true, subtree: true });
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
-  window.addEventListener("load", boot);
-})();
+};
