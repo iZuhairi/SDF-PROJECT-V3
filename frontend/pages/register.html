@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | Sabah Digital Force</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/branding/sdf-favicon.svg">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layouts.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+<style id="sdf-layout-fix">
+  body {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  body > header,
+  header.site-header,
+  header.navbar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+  }
+  .partner-mnv-logo {
+    height: 26px !important;
+    width: auto !important;
+    max-width: 110px !important;
+    object-fit: contain !important;
+    background: #ffffff !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+</style>
+
+</head>
+<body>
+  <header class="site-header" id="sdf-navbar"></header>
+  <main>
+<section class="section">
+  <div class="container" style="max-width:540px;">
+    <div class="card">
+      <span class="eyebrow">Join Sabah Digital Force</span>
+      <h1>Create Your Account</h1>
+      <div id="register-feedback" style="margin-top:1rem;"></div>
+      <form id="register-form" style="margin-top:1rem;">
+        <div class="form-group">
+          <label class="form-label" for="rg-type">Account Type</label>
+          <select class="form-control" id="rg-type" name="account_type">
+            <option value="client">Business Owner / UMKM Client (Manage Website &amp; Products)</option>
+            <option value="customer">Marketplace Buyer / Customer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="rg-name">Full Name</label>
+          <input class="form-control" id="rg-name" name="full_name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="rg-biz">Company / Enterprise Name (for Business Clients)</label>
+          <input class="form-control" id="rg-biz" name="company_name">
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="rg-email">Email</label>
+            <input class="form-control" id="rg-email" name="email" type="email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rg-phone">WhatsApp / Phone</label>
+            <input class="form-control" id="rg-phone" name="phone" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="rg-pass">Password (min 8 characters)</label>
+          <input class="form-control" id="rg-pass" name="password" type="password" minlength="8" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Register Account</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+  <footer class="site-footer" id="sdf-footer"></footer>
+  <script type="module" src="../js/main.js"></script>
+  <script src="../js/i18n.js?v=3"></script>
+  <script src="../js/service-gatekeeper.js"></script>
+</body>
+</html>

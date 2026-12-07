@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Consultation Inquiry | Sabah Digital Force</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/branding/sdf-favicon.svg">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layouts.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+<style id="sdf-layout-fix">
+  body {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  body > header,
+  header.site-header,
+  header.navbar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+  }
+  .partner-mnv-logo {
+    height: 26px !important;
+    width: auto !important;
+    max-width: 110px !important;
+    object-fit: contain !important;
+    background: #ffffff !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+</style>
+
+</head>
+<body>
+  <header class="site-header" id="sdf-navbar"></header>
+  <main>
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <span class="eyebrow">Get In Touch</span>
+    <h1>Request a Quote or Book a Consultation</h1>
+    <div class="card" style="margin-top:1.5rem;">
+      <div id="contact-feedback"></div>
+      <form id="contact-inquiry-form">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="ct-name">Full Name</label>
+            <input class="form-control" id="ct-name" name="full_name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ct-biz">Business / Enterprise Name</label>
+            <input class="form-control" id="ct-biz" name="business_name">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="ct-email">Email</label>
+            <input class="form-control" id="ct-email" name="email" type="email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ct-phone">WhatsApp / Phone</label>
+            <input class="form-control" id="ct-phone" name="phone" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ct-srv">Service Interest</label>
+          <select class="form-control" id="ct-srv" name="service_interest">
+            <option value="Website Development Package">Website Development Package</option>
+            <option value="Digital Marketing & TikTok Campaign">Digital Marketing &amp; TikTok Campaign</option>
+            <option value="Domain & Managed Hosting">Domain &amp; Managed Hosting</option>
+            <option value="Learning & Digital Consultation">Learning &amp; Digital Consultation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ct-msg">Project Details / Goals</label>
+          <textarea class="form-control" id="ct-msg" name="message" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+  <footer class="site-footer" id="sdf-footer"></footer>
+  <script type="module" src="../js/main.js"></script>
+  <script src="../js/i18n.js?v=3"></script>
+  <script src="../js/service-gatekeeper.js"></script>
+</body>
+</html>
