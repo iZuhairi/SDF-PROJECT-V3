@@ -1,0 +1,25 @@
+@media (max-width: 960px) {
+  .hero-grid, .grid-3, .grid-4, .footer-grid, .dashboard-shell {
+    grid-template-columns: 1fr;
+  }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 74px;
+    left: 0;
+    right: 0;
+    background: var(--sdf-white);
+    flex-direction: column;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--sdf-border);
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .mobile-toggle {
+    display: inline-block;
+  }
+}

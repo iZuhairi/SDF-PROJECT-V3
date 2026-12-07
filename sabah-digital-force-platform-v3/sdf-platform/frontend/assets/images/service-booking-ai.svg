@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051329"/>
+      <stop offset="100%" stop-color="#0B2E59"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="440" rx="18" fill="url(#bg)"/>
+  <circle cx="710" cy="80" r="140" fill="#77CCFF" opacity="0.12"/>
+  <rect x="36" y="34" width="250" height="32" rx="16" fill="#77CCFF"/>
+  <text x="161" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="12" fill="#051329">PILIHAN ADD-ON 01</text>
+  <text x="680" y="56" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-style="italic" font-size="18" fill="#FFA700">SDF SABAH</text>
+  <text x="36" y="132" font-family="Arial Black, sans-serif" font-weight="900" font-size="34" fill="#FFFFFF">Sistem Booking AI (30 Hari)</text>
+  <text x="36" y="182" font-family="Arial, sans-serif" font-weight="800" font-size="24" fill="#77CCFF">RM30.00 (RM1 Sehari)</text>
+  <rect x="36" y="216" width="728" height="168" rx="14" fill="#FFFFFF" opacity="0.08" stroke="#77CCFF" stroke-width="1.5"/>
+  <text x="64" y="274" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#FFFFFF">Pengurusan Slot Tempahan &amp; Kalendar Automatik</text>
+  <text x="64" y="322" font-family="Arial, sans-serif" font-size="18" fill="#CBD5E1">Reminder Jadual &amp; Follow-Up Pelanggan</text>
+</svg>

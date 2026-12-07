@@ -1,0 +1,191 @@
+.hero {
+  background: linear-gradient(135deg, var(--sdf-navy) 0%, var(--sdf-navy-mid) 100%);
+  color: var(--sdf-white);
+  padding: 5rem 0;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+.hero-grid > div {
+  min-width: 0;
+}
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+.hero-panel {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 167, 0, 0.35);
+  border-radius: var(--sdf-radius-lg);
+  padding: 1.75rem;
+}
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.stat-box {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.9rem;
+  border-radius: var(--sdf-radius-sm);
+}
+.stat-box strong {
+  display: block;
+  color: var(--sdf-orange);
+  font-size: 1.25rem;
+}
+.dashboard-shell {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 1.75rem;
+  padding: 2rem 0 4rem;
+}
+.sidebar-nav {
+  background: var(--sdf-navy);
+  color: var(--sdf-white);
+  border-radius: var(--sdf-radius-md);
+  padding: 1.25rem;
+  height: fit-content;
+}
+.sidebar-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  border: none;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--sdf-radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.sidebar-btn.active, .sidebar-btn:hover {
+  background: var(--sdf-orange);
+  color: var(--sdf-navy);
+}
+.price-tag {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--sdf-navy);
+  margin: 0.75rem 0;
+}
+.feature-list {
+  list-style: none;
+  margin: 1rem 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+.feature-list li::before {
+  content: "✓ ";
+  color: var(--sdf-orange-hover);
+  font-weight: 800;
+}
+
+.sdf-partners-section {
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  width: 100%;
+  overflow: hidden;
+}
+.sdf-partners-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--sdf-orange);
+  margin-bottom: 0.7rem;
+}
+.sdf-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.sdf-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sdf-loop-right 22s linear infinite;
+}
+.sdf-marquee:hover .sdf-marquee-track {
+  animation-play-state: paused;
+}
+.sdf-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-right: 0.75rem;
+}
+.sdf-partner-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--sdf-radius-sm);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.sdf-partner-card:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 167, 0, 0.55);
+}
+.sdf-partner-logo-wrap {
+  height: 30px;
+  min-width: 34px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.sdf-partner-logo-wrap img {
+  height: 100%;
+  width: auto;
+  max-width: 74px;
+  object-fit: contain;
+  display: block;
+}
+.sdf-logo-sifu {
+  background: #4A0272;
+  padding: 2px 5px;
+}
+.sdf-logo-sifu img {
+  max-width: 84px;
+}
+.sdf-logo-placeholder {
+  background: linear-gradient(135deg, #0484D6, #002B7F);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 0 8px;
+}
+.sdf-partner-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #F1F5F9;
+}
+@keyframes sdf-loop-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
